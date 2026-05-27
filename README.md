@@ -1,398 +1,289 @@
 # Web Security Analyzer / Web Güvenlik Analizörü
 
-**TR:** Web sitelerinin güvenlik risklerini ve kullanılan teknolojileri analiz eden Chrome uzantısı.  
-**EN:** A Chrome extension that analyzes website security risks and detects the technologies being used.
+## Türkçe
+
+Web Security Analyzer, web sitelerinin güvenlik risklerini ve kullanılan teknolojileri analiz eden bir Chrome uzantısıdır. Uzantı; HTTPS/SSL kullanımını, mixed content durumunu, güvenlik header'larını, form güvenliğini ve yaygın güvenlik açıklarını kontrol eder. Aynı zamanda web sitesinde kullanılan JavaScript framework'leri, CSS framework'leri, CMS/generator sistemleri ve analitik araçlarını tespit eder.
+
+Uzantı, analiz sonucunda 0-100 arasında bir güvenlik skoru hesaplar ve kullanıcıya modern, anlaşılır bir arayüz üzerinden detaylı rapor sunar. Analiz sonuçları JSON formatında indirilebilir ve sayfa değişikliklerinde gerçek zamanlı olarak yeniden analiz yapılabilir.
+
+## English
+
+Web Security Analyzer is a Chrome extension that analyzes website security risks and detects the technologies used on a website. The extension checks HTTPS/SSL usage, mixed content, security headers, form security, and common vulnerabilities. It also detects JavaScript frameworks, CSS frameworks, CMS/generator systems, and analytics tools used on the website.
+
+After the analysis, the extension calculates a security score between 0 and 100 and presents a detailed report through a modern and user-friendly interface. Analysis results can be downloaded in JSON format, and pages can be re-analyzed in real time when changes occur.
 
 ---
 
-## Özellikler / Features
+# Özellikler / Features
 
-### 🔒 Güvenlik Analizi / Security Analysis
+## Türkçe
 
-- **TR:** **HTTPS/SSL Kontrolü:** Web sitesinin güvenli bağlantı kullanıp kullanmadığını kontrol eder.  
-  **EN:** **HTTPS/SSL Check:** Checks whether the website uses a secure connection.
+### Güvenlik Analizi
 
-- **TR:** **Mixed Content Tespiti:** HTTPS sayfalarında HTTP kaynak kullanımını tespit eder.  
-  **EN:** **Mixed Content Detection:** Detects HTTP resources used on HTTPS pages.
+Uzantı, web sitesinin güvenli bağlantı kullanıp kullanmadığını kontrol eder ve HTTPS/SSL durumunu analiz eder. HTTPS sayfalarında HTTP kaynakların kullanılıp kullanılmadığını tespit ederek mixed content risklerini gösterir. Ayrıca Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Strict-Transport-Security ve Referrer-Policy gibi güvenlik header'larını inceler.
 
-- **TR:** **Güvenlik Header'ları:** CSP, X-Frame-Options gibi güvenlik header'larını analiz eder.  
-  **EN:** **Security Headers:** Analyzes security headers such as CSP and X-Frame-Options.
+Form güvenliği kapsamında, formların HTTPS üzerinden gönderilip gönderilmediğini, CSRF koruması bulunup bulunmadığını, şifre alanlarının güvenliğini ve dosya yükleme alanlarını kontrol eder. Bunun yanında HTTP üzerinden şifre formu gönderimi, aşırı inline script kullanımı ve güvensiz dış kaynak yüklemeleri gibi yaygın güvenlik açıklarını da tespit eder.
 
-- **TR:** **Form Güvenliği:** Formların HTTPS üzerinden gönderilip gönderilmediğini ve CSRF koruması olup olmadığını kontrol eder.  
-  **EN:** **Form Security:** Checks whether forms are submitted over HTTPS and whether CSRF protection exists.
+### Teknoloji Tespiti
 
-- **TR:** **Güvenlik Açıkları:** Yaygın güvenlik açıklarını tespit eder.  
-  **EN:** **Vulnerabilities:** Detects common security vulnerabilities.
+Web Security Analyzer; React, Vue.js, AngularJS ve jQuery gibi JavaScript framework'lerini tespit edebilir. Bootstrap ve Tailwind CSS gibi CSS framework'lerini tanır. Ayrıca WordPress ve Jekyll gibi CMS veya generator sistemlerini belirleyebilir. Google Analytics ve Facebook Pixel gibi analitik araçları da analiz kapsamında tespit edilir.
 
-### 🔧 Teknoloji Tespiti / Technology Detection
+### Detaylı Raporlama
 
-- **TR:** **JavaScript Framework'leri:** React, Vue.js, AngularJS, jQuery gibi framework'leri tespit eder.  
-  **EN:** **JavaScript Frameworks:** Detects frameworks such as React, Vue.js, AngularJS, and jQuery.
+Uzantı, analiz sonuçlarına göre 0-100 arasında bir güvenlik skoru hesaplar. Modern ve kullanıcı dostu arayüzü sayesinde kullanıcılar sonuçları kolayca inceleyebilir. Analiz raporu JSON formatında indirilebilir ve sayfa değişikliklerinde analiz otomatik olarak güncellenebilir.
 
-- **TR:** **CSS Framework'leri:** Bootstrap, Tailwind CSS gibi CSS framework'lerini tanır.  
-  **EN:** **CSS Frameworks:** Recognizes CSS frameworks such as Bootstrap and Tailwind CSS.
+## English
 
-- **TR:** **CMS/Generator:** WordPress, Jekyll gibi içerik yönetim sistemlerini tespit eder.  
-  **EN:** **CMS/Generator:** Detects content management systems and generators such as WordPress and Jekyll.
+### Security Analysis
 
-- **TR:** **Analytics:** Google Analytics, Facebook Pixel gibi analitik araçları tanır.  
-  **EN:** **Analytics:** Recognizes analytics tools such as Google Analytics and Facebook Pixel.
+The extension checks whether the website uses a secure connection and analyzes its HTTPS/SSL status. It detects whether HTTP resources are being used on HTTPS pages and highlights mixed content risks. It also analyzes security headers such as Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Strict-Transport-Security, and Referrer-Policy.
 
-### 📊 Detaylı Raporlama / Detailed Reporting
+For form security, the extension checks whether forms are submitted over HTTPS, whether CSRF protection exists, whether password fields are secure, and whether file upload fields may introduce risks. It also detects common vulnerabilities such as password forms submitted over HTTP, excessive inline script usage, and insecure external resource loading.
 
-- **TR:** **Güvenlik Skoru:** 0-100 arası güvenlik skoru hesaplar.  
-  **EN:** **Security Score:** Calculates a security score between 0 and 100.
+### Technology Detection
 
-- **TR:** **Görsel Arayüz:** Modern ve kullanıcı dostu arayüz sunar.  
-  **EN:** **Visual Interface:** Provides a modern and user-friendly interface.
+Web Security Analyzer can detect JavaScript frameworks such as React, Vue.js, AngularJS, and jQuery. It recognizes CSS frameworks such as Bootstrap and Tailwind CSS. It can also identify CMS or generator systems such as WordPress and Jekyll. Analytics tools such as Google Analytics and Facebook Pixel are also detected during the analysis.
 
-- **TR:** **Rapor İndirme:** Analiz sonuçlarını JSON formatında indirme imkanı sunar.  
-  **EN:** **Report Download:** Allows downloading analysis results in JSON format.
+### Detailed Reporting
 
-- **TR:** **Gerçek Zamanlı Analiz:** Sayfa değişikliklerinde otomatik analiz yapar.  
-  **EN:** **Real-Time Analysis:** Automatically analyzes pages when changes occur.
+The extension calculates a security score between 0 and 100 based on the analysis results. Thanks to its modern and user-friendly interface, users can easily review the results. The analysis report can be downloaded in JSON format, and the analysis can be automatically updated when page changes occur.
 
 ---
 
-## Kurulum / Installation
+# Kurulum / Installation
 
-### Chrome Web Store'dan Kurulum / Installation from Chrome Web Store
+## Türkçe
 
-**TR:** *Henüz Chrome Web Store'da yayınlanmamıştır.*  
-**EN:** *Not yet published on the Chrome Web Store.*
+### Chrome Web Store'dan Kurulum
 
-### Manuel Kurulum / Manual Installation
+Uzantı henüz Chrome Web Store'da yayınlanmamıştır. Yayınlandıktan sonra Chrome Web Store üzerinden doğrudan kurulabilecektir.
 
-1. **Uzantı dosyalarını indirin / Download the extension files**
+### Manuel Kurulum
 
-   ```bash
-   git clone https://github.com/your-username/web-security-analyzer.git
-   cd web-security-analyzer
-   ```
+Uzantıyı manuel olarak kurmak için öncelikle proje dosyalarını indirmeniz gerekir. Bunun için aşağıdaki komutları kullanabilirsiniz:
 
-2. **Chrome'da Geliştirici Modunu Etkinleştirin / Enable Developer Mode in Chrome**
+```bash
+git clone https://github.com/your-username/web-security-analyzer.git
+cd web-security-analyzer
+```
 
-   **TR:**
-   - Chrome'u açın.
-   - Adres çubuğuna `chrome://extensions/` yazın.
-   - Sağ üst köşedeki **Geliştirici modu** anahtarını açın.
+Daha sonra Chrome'u açın ve adres çubuğuna `chrome://extensions/` yazın. Sağ üst köşedeki **Geliştirici modu** anahtarını etkinleştirin. Ardından **Paketlenmemiş uzantı yükle** butonuna tıklayın ve indirdiğiniz `web-security-analyzer` klasörünü seçin. Uzantı otomatik olarak Chrome'a yüklenecektir.
 
-   **EN:**
-   - Open Chrome.
-   - Type `chrome://extensions/` in the address bar.
-   - Turn on the **Developer mode** switch in the top-right corner.
+Kurulum tamamlandıktan sonra herhangi bir web sitesine gidin, Chrome araç çubuğundaki Web Security Analyzer ikonuna tıklayın ve analiz sonuçlarını görüntüleyin.
 
-3. **Uzantıyı Yükleyin / Load the Extension**
+## English
 
-   **TR:**
-   - **Paketlenmemiş uzantı yükle** butonuna tıklayın.
-   - İndirdiğiniz `web-security-analyzer` klasörünü seçin.
-   - Uzantı otomatik olarak yüklenecektir.
+### Installation from Chrome Web Store
 
-   **EN:**
-   - Click **Load unpacked**.
-   - Select the downloaded `web-security-analyzer` folder.
-   - The extension will be installed automatically.
+The extension has not yet been published on the Chrome Web Store. Once it is published, it will be available for direct installation through the Chrome Web Store.
 
-4. **Uzantıyı Kullanın / Use the Extension**
+### Manual Installation
 
-   **TR:**
-   - Herhangi bir web sitesine gidin.
-   - Chrome araç çubuğundaki uzantı ikonuna tıklayın.
-   - Analiz sonuçlarını görüntüleyin.
+To install the extension manually, first download the project files. You can use the following commands:
 
-   **EN:**
-   - Go to any website.
-   - Click the extension icon in the Chrome toolbar.
-   - View the analysis results.
+```bash
+git clone https://github.com/your-username/web-security-analyzer.git
+cd web-security-analyzer
+```
+
+Then open Chrome and type `chrome://extensions/` in the address bar. Enable the **Developer mode** switch in the top-right corner. Next, click **Load unpacked** and select the downloaded `web-security-analyzer` folder. The extension will be installed in Chrome automatically.
+
+After the installation is complete, go to any website, click the Web Security Analyzer icon in the Chrome toolbar, and view the analysis results.
 
 ---
 
-## Kullanım / Usage
+# Kullanım / Usage
 
-### Temel Kullanım / Basic Usage
+## Türkçe
 
-1. **TR:** Analiz etmek istediğiniz web sitesine gidin.  
-   **EN:** Go to the website you want to analyze.
+Web Security Analyzer'ı kullanmak için analiz etmek istediğiniz web sitesine gidin ve Chrome araç çubuğundaki uzantı ikonuna tıklayın. Uzantı sayfayı otomatik olarak analiz eder ve sonuçları kullanıcıya gösterir.
 
-2. **TR:** Chrome araç çubuğundaki Web Security Analyzer ikonuna tıklayın.  
-   **EN:** Click the Web Security Analyzer icon in the Chrome toolbar.
+Sonuçlar üç ana sekmede görüntülenebilir. **Genel Bakış** sekmesi hızlı güvenlik durumu ve özet bilgiler sunar. **Teknolojiler** sekmesi tespit edilen teknolojileri ve varsa sürüm bilgilerini gösterir. **Güvenlik** sekmesi ise detaylı güvenlik analizi ve önerileri içerir.
 
-3. **TR:** Uzantı otomatik olarak sayfayı analiz edecektir.  
-   **EN:** The extension will automatically analyze the page.
+Gelişmiş kullanımda, sağ üst köşedeki yenile butonu ile sayfa yeniden analiz edilebilir. **Rapor İndir** butonu ile analiz sonuçları JSON formatında indirilebilir. Kullanıcılar ayrıca 0-100 arasında hesaplanan güvenlik skorunu takip ederek sitenin genel güvenlik durumunu hızlıca değerlendirebilir.
 
-4. **TR:** Sonuçları üç farklı sekmede görüntüleyebilirsiniz.  
-   **EN:** You can view the results in three different tabs.
+## English
 
-   - **TR:** **Genel Bakış:** Hızlı güvenlik durumu ve özet bilgiler.  
-     **EN:** **Overview:** Quick security status and summary information.
+To use Web Security Analyzer, go to the website you want to analyze and click the extension icon in the Chrome toolbar. The extension automatically analyzes the page and displays the results.
 
-   - **TR:** **Teknolojiler:** Tespit edilen teknolojiler ve versiyonları.  
-     **EN:** **Technologies:** Detected technologies and their versions.
+The results can be viewed in three main tabs. The **Overview** tab provides a quick security status and summary information. The **Technologies** tab shows detected technologies and version information when available. The **Security** tab includes detailed security analysis and recommendations.
 
-   - **TR:** **Güvenlik:** Detaylı güvenlik analizi ve öneriler.  
-     **EN:** **Security:** Detailed security analysis and recommendations.
-
-### Gelişmiş Özellikler / Advanced Features
-
-- **TR:** **Yeniden Analiz:** Sağ üst köşedeki yenile butonuyla sayfayı tekrar analiz edebilirsiniz.  
-  **EN:** **Re-analyze:** Re-analyze the page using the refresh button in the top-right corner.
-
-- **TR:** **Rapor İndirme:** **Rapor İndir** butonuyla analiz sonuçlarını JSON formatında indirebilirsiniz.  
-  **EN:** **Download Report:** Download the analysis results in JSON format using the **Download Report** button.
-
-- **TR:** **Güvenlik Skoru:** 0-100 arası hesaplanan güvenlik skorunu takip edebilirsiniz.  
-  **EN:** **Security Score:** Track the calculated security score between 0 and 100.
+For advanced usage, the page can be re-analyzed using the refresh button in the top-right corner. The analysis results can be downloaded in JSON format using the **Download Report** button. Users can also track the calculated security score between 0 and 100 to quickly evaluate the overall security status of the website.
 
 ---
 
-## Güvenlik Skoru Hesaplama / Security Score Calculation
+# Güvenlik Skoru Hesaplama / Security Score Calculation
 
-**TR:** Güvenlik skoru aşağıdaki kriterlere göre hesaplanır:  
-**EN:** The security score is calculated based on the following criteria:
+## Türkçe
 
-- **TR:** **HTTPS Kullanımı** (30 puan): Site HTTPS kullanıyor mu?  
-  **EN:** **HTTPS Usage** (30 points): Does the site use HTTPS?
+Güvenlik skoru, web sitesinin güvenlik durumunu özetleyen 0-100 arası bir değerdir. HTTPS kullanımı 30 puan değerindedir. HTTPS sayfalarda mixed content bulunmaması 15 puan katkı sağlar. Tespit edilen güvenlik açıkları skor üzerinden düşülür; yüksek riskli açıklar 20 puan, orta riskli açıklar 10 puan, düşük riskli açıklar ise 5 puan azaltır.
 
-- **TR:** **Mixed Content** (15 puan): HTTPS sayfada HTTP kaynak var mı?  
-  **EN:** **Mixed Content** (15 points): Are there HTTP resources on an HTTPS page?
+Form güvenliği de skor üzerinde etkilidir. HTTP üzerinden gönderilen şifre formları 25 puan kayba neden olur. CSRF korumasının eksik olması ise 5 puan düşürür. Bu hesaplama sayesinde kullanıcılar sitenin genel güvenlik seviyesini hızlı ve anlaşılır şekilde değerlendirebilir.
 
-- **TR:** **Güvenlik Açıkları:**  
-  **EN:** **Vulnerabilities:**
-  - **TR:** Yüksek risk: -20 puan  
-    **EN:** High risk: -20 points
-  - **TR:** Orta risk: -10 puan  
-    **EN:** Medium risk: -10 points
-  - **TR:** Düşük risk: -5 puan  
-    **EN:** Low risk: -5 points
+## English
 
-- **TR:** **Form Güvenliği:**  
-  **EN:** **Form Security:**
-  - **TR:** HTTP üzerinden şifre formu: -25 puan  
-    **EN:** Password form over HTTP: -25 points
-  - **TR:** CSRF koruması eksik: -5 puan  
-    **EN:** Missing CSRF protection: -5 points
+The security score is a value between 0 and 100 that summarizes the security status of the website. HTTPS usage is worth 30 points. The absence of mixed content on HTTPS pages contributes 15 points. Detected vulnerabilities reduce the score; high-risk vulnerabilities subtract 20 points, medium-risk vulnerabilities subtract 10 points, and low-risk vulnerabilities subtract 5 points.
+
+Form security also affects the score. Password forms submitted over HTTP cause a 25-point deduction. Missing CSRF protection causes a 5-point deduction. This scoring system allows users to evaluate the website's overall security level quickly and clearly.
 
 ---
 
-## Teknik Detaylar / Technical Details
+# Teknik Detaylar / Technical Details
 
-### Manifest V3 Uyumluluğu / Manifest V3 Compatibility
+## Türkçe
 
-**TR:** Bu uzantı Chrome'un en yeni Manifest V3 standardına uygun olarak geliştirilmiştir:  
-**EN:** This extension is developed in compliance with Chrome's latest Manifest V3 standard:
+Web Security Analyzer, Chrome'un Manifest V3 standardına uygun olarak geliştirilmiştir. Uzantı, Service Worker tabanlı background script yapısını kullanır. Declarative content scripts ve modern Chrome API'leri ile uyumlu şekilde çalışır.
 
-- **TR:** Service Worker tabanlı background script.  
-  **EN:** Service Worker-based background script.
-
-- **TR:** Declarative content scripts.  
-  **EN:** Declarative content scripts.
-
-- **TR:** Modern Chrome API'lerinin kullanımı.  
-  **EN:** Usage of modern Chrome APIs.
-
-### Dosya Yapısı / File Structure
+Projenin dosya yapısı aşağıdaki gibidir:
 
 ```text
 web-security-analyzer/
-├── manifest.json              # TR: Uzantı manifest dosyası / EN: Extension manifest file
+├── manifest.json
 ├── src/
 │   ├── background/
-│   │   └── background.js       # TR: Background service worker / EN: Background service worker
+│   │   └── background.js
 │   ├── content/
-│   │   └── content.js          # TR: Content script, sayfa analizi / EN: Content script, page analysis
+│   │   └── content.js
 │   ├── popup/
-│   │   ├── popup.html          # TR: Popup arayüzü / EN: Popup interface
-│   │   ├── popup.css           # TR: Popup stilleri / EN: Popup styles
-│   │   └── popup.js            # TR: Popup JavaScript / EN: Popup JavaScript
+│   │   ├── popup.html
+│   │   ├── popup.css
+│   │   └── popup.js
 │   └── assets/
-│       └── icons/              # TR: Uzantı ikonları / EN: Extension icons
-├── docs/                       # TR: Dokümantasyon / EN: Documentation
-└── README.md                   # TR: Bu dosya / EN: This file
+│       └── icons/
+├── docs/
+└── README.md
 ```
 
-### Analiz Edilen Güvenlik Kriterleri / Security Criteria Analyzed
+`manifest.json` uzantının manifest dosyasıdır. `background.js` background service worker görevlerini yürütür. `content.js` sayfa analizinden sorumludur. `popup.html`, `popup.css` ve `popup.js` dosyaları popup arayüzünü oluşturur. `assets/icons` klasörü uzantı ikonlarını, `docs` klasörü ise dokümantasyon dosyalarını içerir.
 
-#### SSL/TLS Güvenliği / SSL/TLS Security
+Analiz edilen güvenlik kriterleri arasında SSL/TLS güvenliği, HTTPS protokol kullanımı, mixed content kontrolü, güvenli bağlantı durumu, güvenlik header'ları, form güvenliği ve yaygın güvenlik açıkları yer alır.
 
-- **TR:** HTTPS protokol kullanımı.  
-  **EN:** Usage of the HTTPS protocol.
+## English
 
-- **TR:** Mixed content kontrolü.  
-  **EN:** Mixed content check.
+Web Security Analyzer is developed in compliance with Chrome's Manifest V3 standard. The extension uses a Service Worker-based background script structure. It works with declarative content scripts and modern Chrome APIs.
 
-- **TR:** Güvenli bağlantı durumu.  
-  **EN:** Secure connection status.
+The project file structure is as follows:
 
-#### Güvenlik Header'ları / Security Headers
+```text
+web-security-analyzer/
+├── manifest.json
+├── src/
+│   ├── background/
+│   │   └── background.js
+│   ├── content/
+│   │   └── content.js
+│   ├── popup/
+│   │   ├── popup.html
+│   │   ├── popup.css
+│   │   └── popup.js
+│   └── assets/
+│       └── icons/
+├── docs/
+└── README.md
+```
 
-- Content-Security-Policy (CSP)
-- X-Frame-Options
-- X-Content-Type-Options
-- Strict-Transport-Security (HSTS)
-- Referrer-Policy
+`manifest.json` is the extension manifest file. `background.js` handles background service worker tasks. `content.js` is responsible for page analysis. `popup.html`, `popup.css`, and `popup.js` create the popup interface. The `assets/icons` folder contains extension icons, while the `docs` folder contains documentation files.
 
-#### Form Güvenliği / Form Security
-
-- **TR:** HTTPS üzerinden form gönderimi.  
-  **EN:** Form submission over HTTPS.
-
-- **TR:** CSRF token varlığı.  
-  **EN:** Presence of CSRF tokens.
-
-- **TR:** Şifre alanları güvenliği.  
-  **EN:** Security of password fields.
-
-- **TR:** Dosya yükleme güvenliği.  
-  **EN:** File upload security.
-
-#### Yaygın Güvenlik Açıkları / Common Vulnerabilities
-
-- **TR:** HTTP üzerinden şifre formu.  
-  **EN:** Password form over HTTP.
-
-- **TR:** Mixed content.  
-  **EN:** Mixed content.
-
-- **TR:** Aşırı inline script kullanımı.  
-  **EN:** Excessive inline script usage.
-
-- **TR:** Güvensiz dış kaynak yüklemeleri.  
-  **EN:** Insecure external resource loading.
+The analyzed security criteria include SSL/TLS security, HTTPS protocol usage, mixed content checks, secure connection status, security headers, form security, and common vulnerabilities.
 
 ---
 
-## Geliştirme / Development
+# Geliştirme / Development
 
-### Gereksinimler / Requirements
+## Türkçe
 
-- **TR:** Chrome 88+ (Manifest V3 desteği için).  
-  **EN:** Chrome 88+ for Manifest V3 support.
+Geliştirme için Chrome 88 veya üzeri bir sürüm gereklidir, çünkü Manifest V3 desteği bu sürüm ve sonrasında sağlanır. Ayrıca temel HTML, CSS ve JavaScript bilgisi yeterlidir.
 
-- **TR:** Temel HTML, CSS, JavaScript bilgisi.  
-  **EN:** Basic knowledge of HTML, CSS, and JavaScript.
+Geliştirme ortamını kurmak için projeyi klonlayın, Chrome'da geliştirici modunu etkinleştirin ve uzantıyı paketlenmemiş olarak yükleyin. Kod üzerinde değişiklik yaptıktan sonra Chrome uzantılar sayfasından uzantıyı yeniden yükleyerek güncel halini test edebilirsiniz.
 
-### Geliştirme Ortamı Kurulumu / Development Environment Setup
+Katkıda bulunmak için bu repository'yi fork edin, yeni bir branch oluşturun, değişikliklerinizi commit edin, branch'inizi push edin ve Pull Request oluşturun.
 
-1. **TR:** Projeyi klonlayın.  
-   **EN:** Clone the project.
+```bash
+git checkout -b feature/amazing-feature
+git commit -m 'Add some amazing feature'
+git push origin feature/amazing-feature
+```
 
-2. **TR:** Chrome'da geliştirici modunu etkinleştirin.  
-   **EN:** Enable developer mode in Chrome.
+## English
 
-3. **TR:** Uzantıyı paketlenmemiş olarak yükleyin.  
-   **EN:** Load the extension as unpacked.
+For development, Chrome 88 or later is required because Manifest V3 support is available from this version onward. Basic knowledge of HTML, CSS, and JavaScript is also sufficient.
 
-4. **TR:** Değişiklik yaptıktan sonra uzantıyı yeniden yükleyin.  
-   **EN:** Reload the extension after making changes.
+To set up the development environment, clone the project, enable developer mode in Chrome, and load the extension as unpacked. After making code changes, reload the extension from the Chrome extensions page to test the updated version.
 
-### Katkıda Bulunma / Contributing
+To contribute, fork this repository, create a new branch, commit your changes, push your branch, and create a Pull Request.
 
-1. **TR:** Bu repository'yi fork edin.  
-   **EN:** Fork this repository.
-
-2. **TR:** Yeni bir branch oluşturun.  
-   **EN:** Create a new branch.
-
-   ```bash
-   git checkout -b feature/amazing-feature
-   ```
-
-3. **TR:** Değişikliklerinizi commit edin.  
-   **EN:** Commit your changes.
-
-   ```bash
-   git commit -m 'Add some amazing feature'
-   ```
-
-4. **TR:** Branch'inizi push edin.  
-   **EN:** Push your branch.
-
-   ```bash
-   git push origin feature/amazing-feature
-   ```
-
-5. **TR:** Pull Request oluşturun.  
-   **EN:** Create a Pull Request.
+```bash
+git checkout -b feature/amazing-feature
+git commit -m 'Add some amazing feature'
+git push origin feature/amazing-feature
+```
 
 ---
 
-## Lisans / License
+# Lisans / License
 
-**TR:** Bu proje MIT lisansı altında lisanslanmıştır. Detaylar için `LICENSE` dosyasına bakın.  
-**EN:** This project is licensed under the MIT License. See the `LICENSE` file for details.
+## Türkçe
 
----
+Bu proje MIT lisansı altında lisanslanmıştır. Detaylar için `LICENSE` dosyasına bakın.
 
-## Destek / Support
+## English
 
-**TR:** Herhangi bir sorun yaşarsanız veya öneriniz varsa:  
-**EN:** If you encounter any issues or have suggestions:
-
-- **TR:** GitHub Issues bölümünde issue açabilirsiniz.  
-  **EN:** You can open an issue in the GitHub Issues section.
-
-- **TR:** E-posta ile iletişime geçebilirsiniz.  
-  **EN:** You can contact us by email.
+This project is licensed under the MIT License. See the `LICENSE` file for details.
 
 ---
 
-## Sürüm Geçmişi / Version History
+# Destek / Support
 
-### v1.0.0 — İlk Sürüm / Initial Release
+## Türkçe
 
-- **TR:** Temel güvenlik analizi özellikleri.  
-  **EN:** Basic security analysis features.
+Herhangi bir sorun yaşarsanız veya öneriniz varsa GitHub Issues bölümünde issue açabilir ya da e-posta ile iletişime geçebilirsiniz.
 
-- **TR:** Teknoloji tespit sistemi.  
-  **EN:** Technology detection system.
+## English
 
-- **TR:** Modern popup arayüzü.  
-  **EN:** Modern popup interface.
-
-- **TR:** Manifest V3 uyumluluğu.  
-  **EN:** Manifest V3 compatibility.
-
-- **TR:** Güvenlik skoru hesaplama.  
-  **EN:** Security score calculation.
-
-- **TR:** Rapor indirme özelliği.  
-  **EN:** Report download feature.
+If you encounter any issues or have suggestions, you can open an issue in the GitHub Issues section or contact the project owner by email.
 
 ---
 
-## Gelecek Özellikler / Upcoming Features
+# Sürüm Geçmişi / Version History
 
-- [ ] **TR:** Daha detaylı SSL/TLS analizi.  
-      **EN:** More detailed SSL/TLS analysis.
+## Türkçe
 
-- [ ] **TR:** Vulnerability database entegrasyonu.  
-      **EN:** Vulnerability database integration.
+### v1.0.0 — İlk Sürüm
 
-- [ ] **TR:** Otomatik güvenlik önerileri.  
-      **EN:** Automatic security recommendations.
+İlk sürümde temel güvenlik analizi özellikleri, teknoloji tespit sistemi, modern popup arayüzü, Manifest V3 uyumluluğu, güvenlik skoru hesaplama ve rapor indirme özelliği eklenmiştir.
 
-- [ ] **TR:** Çoklu dil desteği.  
-      **EN:** Multi-language support.
+## English
 
-- [ ] **TR:** Karanlık tema.  
-      **EN:** Dark theme.
+### v1.0.0 — Initial Release
 
-- [ ] **TR:** Gelişmiş raporlama seçenekleri.  
-      **EN:** Advanced reporting options.
-
-- [ ] **TR:** API entegrasyonları.  
-      **EN:** API integrations.
+The initial release includes basic security analysis features, a technology detection system, a modern popup interface, Manifest V3 compatibility, security score calculation, and report download functionality.
 
 ---
 
-## GitHub
+# Gelecek Özellikler / Upcoming Features
+
+## Türkçe
+
+Gelecek sürümlerde daha detaylı SSL/TLS analizi, vulnerability database entegrasyonu, otomatik güvenlik önerileri, çoklu dil desteği, karanlık tema, gelişmiş raporlama seçenekleri ve API entegrasyonları eklenmesi planlanmaktadır.
+
+## English
+
+Future versions are planned to include more detailed SSL/TLS analysis, vulnerability database integration, automatic security recommendations, multi-language support, a dark theme, advanced reporting options, and API integrations.
+
+---
+
+# GitHub
 
 **https://github.com/efemehmet1965**
 
 ---
 
-## Not / Note
+# Not / Note
 
-**TR:** Bu uzantı eğitim ve bilgilendirme amaçlıdır. Profesyonel güvenlik denetimi için uzman güvenlik araçları kullanılması önerilir.  
-**EN:** This extension is intended for educational and informational purposes. For professional security audits, using specialized security tools is recommended.
+## Türkçe
+
+Bu uzantı eğitim ve bilgilendirme amaçlıdır. Profesyonel güvenlik denetimi için uzman güvenlik araçları kullanılması önerilir.
+
+## English
+
+This extension is intended for educational and informational purposes. For professional security audits, using specialized security tools is recommended.
